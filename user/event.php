@@ -12,21 +12,21 @@ $result = $conn->query($query);
 
 $notifBaru = 0;
 if (isset($_SESSION['user_id'])) {
-    $user_id = $_SESSION['user_id'];
+  $user_id = $_SESSION['user_id'];
 
-    $notifQuery = mysqli_query($conn, "
+  $notifQuery = mysqli_query($conn, "
         SELECT * FROM pesan 
         WHERE user_id = '$user_id' 
         ORDER BY created_at DESC
     ");
 
-    $notifBaruResult = mysqli_query($conn, "
+  $notifBaruResult = mysqli_query($conn, "
         SELECT COUNT(*) AS jumlah_baru 
         FROM pesan 
         WHERE user_id = '$user_id' AND status='baru'
     ");
-    $notifBaruData = mysqli_fetch_assoc($notifBaruResult);
-    $notifBaru = $notifBaruData['jumlah_baru'] ?? 0;
+  $notifBaruData = mysqli_fetch_assoc($notifBaruResult);
+  $notifBaru = $notifBaruData['jumlah_baru'] ?? 0;
 }
 ?>
 
@@ -105,15 +105,6 @@ if (isset($_SESSION['user_id'])) {
   <?php
   include './pages/footer.php';
   ?>
-
-  <script>
-    const burger = document.querySelector('.burger');
-    const navMenu = document.querySelector('.nav-menu');
-    burger.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
-      
-    });
-  </script>
 </body>
 
 </html>
