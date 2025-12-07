@@ -214,6 +214,10 @@ $current_page = basename($_SERVER['PHP_SELF']);
             gap: 10px;
             margin-left: auto;
         }
+            .logo-text {
+       color: #f5f5f5;
+    }
+
     }
 
     .btn-login,
@@ -277,6 +281,26 @@ $current_page = basename($_SERVER['PHP_SELF']);
             </div>
         </div>
     </nav>
+
 </body>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const burger = document.querySelector('.burger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        burger.addEventListener('click', () => {
+            navMenu.classList.toggle('active'); // buka/tutup menu
+            burger.classList.toggle('open'); // opsional, untuk animasi burger
+        });
+
+        // Tutup menu saat klik link
+        document.querySelectorAll('.nav-menu li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                burger.classList.remove('open');
+            });
+        });
+    });
+</script>
 
 </html>
